@@ -1,0 +1,70 @@
+# Build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.slnx.cache
+*.vcxproj.user
+*.csproj.user
+*.dbmdl
+*.jfm
+*.pdb
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# Test and coverage output
+TestResults/
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+
+# Logs and diagnostics
+*.log
+logs/
+*.dmp
+*.trace
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+secrets.dev.yaml
+*.Development.local.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# Docker generated files and local compose overrides
+docker-compose.vs.*.g.yml
+docker-compose.vs.*.partial.g.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+*.orig

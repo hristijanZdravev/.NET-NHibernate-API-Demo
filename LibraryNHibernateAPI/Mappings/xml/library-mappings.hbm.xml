@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="LibraryNHibernateAPI"
+                   namespace="LibraryNHibernateAPI.Domain.Model">
+
+	<!-- ===================================================== -->
+	<!-- AUTHOR -->
+	<!-- ===================================================== -->
+
+	<class name="Author" table="authors">
+
+		<id name="Id" column="id" type="int">
+			<generator class="sequence">
+				<param name="sequence">authors_id_seq</param>
+			</generator>
+		</id>
+
+		<property name="FirstName"
+				  column="first_name"
+				  type="string"
+				  length="100"
+				  not-null="true" />
+
+		<property name="LastName"
+				  column="last_name"
+				  type="string"
+				  length="100"
+				  not-null="true" />
+
+		<property name="Nationality"
+				  column="nationality"
+				  type="string"
+				  length="100"
+				  not-null="false" />
+
+		<property name="DateOfBirth"
+				  column="date_of_birth"
+				  type="datetime"
+				  not-null="true" />
+
+		<!-- One author -> many books -->
+		<bag name="Books"
+			 table="books"
+			 key-column="author_id"
+			 inverse="true"
+			 cascade="all-delete-orphan">
+
+			<one-to-many class="Book" />
+
+		</bag>
+
+	</class>
+
+	<!-- ===================================================== -->
+	<!-- BOOK -->
+	<!-- ===================================================== -->
+
+	<class name="Book" table="books">
+
+		<id name="Id" column="id" type="int">
+			<generator class="sequence">
+				<param name="sequence">books_id_seq</param>
+			</generator>
+		</id>
+
+		<property name="Title"
+				  column="title"
+				  type="string"
+				  length="300"
+				  not-null="true" />
+
+		<property name="Isbn"
+				  column="isbn"
+				  type="string"
+				  length="20"
+				  unique="true"
+				  not-null="true" />
+
+		<property name="PublishedYear"
+				  column="published_year"
+				  type="int"
+				  not-null="true" />
+
+		<property name="Genre"
+				  column="genre"
+				  type="string"
+				  length="100"
+				  not-null="true" />
+
+		<property name="TotalCopies"
+				  column="total_copies"
+				  type="int"
+				  not-null="true" />
+
+		<property name="AvailableCopies"
+				  column="available_copies"
+				  type="int"
+				  not-null="true" />
+
+		<!-- Many books -> one author -->
+		<many-to-one name="Author"
+					 column="author_id"
+					 class="Author"
+					 not-null="true"
+					 cascade="none" />
+
+		<!-- One book -> many loans -->
+		<bag name="Loans"
+			 table="loans"
+			 key-column="book_id"
+			 inverse="true"
+			 cascade="all-delete-orphan">
+
+			<one-to-many class="Loan" />
+
+		</bag>
+
+	</class>
+
+	<!-- ===================================================== -->
+	<!-- MEMBER -->
+	<!-- ===================================================== -->
+
+	<class name="Member" table="members">
+
+		<id name="Id" column="id" type="int">
+			<generator class="sequence">
+				<param name="sequence">members_id_seq</param>
+			</generator>
+		</id>
+
+		<property name="FirstName"
+				  column="first_name"
+				  type="string"
+				  length="100"
+				  not-null="true" />
+
+		<property name="LastName"
+				  column="last_name"
+				  type="string"
+				  length="100"
+				  not-null="true" />
+
+		<property name="Email"
+				  column="email"
+				  type="string"
+				  length="200"
+				  unique="true"
+				  not-null="true" />
+
+		<property name="Phone"
+				  column="phone"
+				  type="string"
+				  length="30"
+				  not-null="true" />
+
+		<property name="MemberSince"
+				  column="member_since"
+				  type="datetime"
+				  not-null="true" />
+
+		<property name="IsActive"
+				  column="is_active"
+				  type="boolean"
+				  not-null="true" />
+
+		<!-- One member -> many loans -->
+		<bag name="Loans"
+			 table="loans"
+			 key-column="member_id"
+			 inverse="true"
+			 cascade="all-delete-orphan">
+
+			<one-to-many class="Loan" />
+
+		</bag>
+
+	</class>
+
+	<!-- ===================================================== -->
+	<!-- LOAN -->
+	<!-- ===================================================== -->
+
+	<class name="Loan" table="loans">
+
+		<id name="Id" column="id" type="int">
+			<generator class="sequence">
+				<param name="sequence">loans_id_seq</param>
+			</generator>
+		</id>
+
+		<!-- Many loans -> one book -->
+		<many-to-one name="Book"
+					 column="book_id"
+					 class="Book"
+					 not-null="true"
+					 cascade="none" />
+
+		<!-- Many loans -> one member -->
+		<many-to-one name="Member"
+					 column="member_id"
+					 class="Member"
+					 not-null="true"
+					 cascade="none" />
+
+		<property name="BorrowedOn"
+				  column="borrowed_on"
+				  type="datetime"
+				  not-null="true" />
+
+		<property name="DueDate"
+				  column="due_date"
+				  type="datetime"
+				  not-null="true" />
+
+		<property name="ReturnedOn"
+				  column="returned_on"
+				  type="datetime"
+				  not-null="false" />
+
+		<property name="IsReturned"
+				  column="is_returned"
+				  type="boolean"
+				  not-null="true" />
+
+	</class>
+
+</hibernate-mapping>
